@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LibraryApp.ViewModels"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="LibraryApp.Views.ChartsView"
+             x:DataType="vm:ChartsViewModel">
+
+  <Design.DataContext>
+    <vm:ChartsViewModel/>
+  </Design.DataContext>
+
+  <Grid Margin="20" RowDefinitions="Auto,Auto,*,Auto">
+    <TextBlock Grid.Row="0" 
+               Text="Charts &amp; Analytics" 
+               FontSize="24" 
+               FontWeight="Bold" 
+               Foreground="White" 
+               Margin="0,0,0,15"/>
+
+    <WrapPanel Grid.Row="1" 
+               Orientation="Horizontal" 
+               Margin="0,0,0,15">
+      <Button Content="Bar: Copies per Book" 
+              Command="{Binding LoadBarChartCommand}" 
+              Background="#007ACC" 
+              Foreground="White" 
+              Padding="12,8" 
+              CornerRadius="8" 
+              Margin="0,0,8,0"/>
+      <Button Content="Pie: Loans by Theme" 
+              Command="{Binding LoadPieChartCommand}" 
+              Background="#007ACC" 
+              Foreground="White" 
+              Padding="12,8" 
+              CornerRadius="8" 
+              Margin="0,0,8,0"/>
+      <Button Content="Line: Monthly Loans" 
+              Command="{Binding LoadLineChartCommand}" 
+              Background="#007ACC" 
+              Foreground="White" 
+              Padding="12,8" 
+              CornerRadius="8" 
+              Margin="0,0,8,0"/>
+      <Button Content="Hist: Books by Year" 
+              Command="{Binding LoadHistChartCommand}" 
+              Background="#007ACC" 
+              Foreground="White" 
+              Padding="12,8" 
+              CornerRadius="8"/>
+    </WrapPanel>
+
+    <Border Grid.Row="2" 
+            Background="#252536" 
+            CornerRadius="12" 
+            Padding="15">
+      <Grid RowDefinitions="*,*" 
+            ColumnDefinitions="*,*">
+        <lvc:CartesianChart Grid.Row="0" 
+                            Grid.Column="0"
+                            Series="{Binding BarSeries}"
+                            XAxes="{Binding BarXAxes}"
+                            YAxes="{Binding BarYAxes}"
+                            Margin="5"/>
+        <lvc:PieChart Grid.Row="0" 
+                      Grid.Column="1"
+                      Series="{Binding PieSeries}"
+                      Margin="5"/>
+        <lvc:CartesianChart Grid.Row="1" 
+                            Grid.Column="0"
+                            Series="{Binding LineSeries}"
+                            XAxes="{Binding LineXAxes}"
+                            YAxes="{Binding LineYAxes}"
+                            Margin="5"/>
+        <lvc:CartesianChart Grid.Row="1" 
+                            Grid.Column="1"
+                            Series="{Binding HistSeries}"
+                            XAxes="{Binding HistXAxes}"
+                            YAxes="{Binding HistYAxes}"
+                          Margin="5"/>
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="3" 
+               Text="{Binding Status}" 
+               Foreground="#8888AA" 
+               Margin="0,10,0,0"/>
+  </Grid>
+</UserControl>
